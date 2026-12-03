@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>phpMyAdmin — MariaDB (vts_auto_tracker)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      display: flex;
+      min-height: 100vh;
+      font-size: 13px;
+    }
+
+    /* Левая боковая панель phpMyAdmin */
+    .sidebar {
+      width: 245px;
+      background-color: #f8fafc;
+      border-right: 1px solid #d1d5db;
+      padding: 14px 12px;
+      flex-shrink: 0;
+    }
+
+    .pma-logo {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .pma-logo span:first-child {
+      color: #4b5563;
+    }
+
+    .pma-logo span:last-child {
+      color: #d97706;
+    }
+
+    .db-tree {
+      list-style: none;
+    }
+
+    .db-name {
+      font-weight: 700;
+      color: #1d4ed8;
+      padding: 6px 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .table-list {
+      list-style: none;
+      margin-left: 16px;
+      border-left: 1px dashed #cbd5e1;
+      padding-left: 10px;
+    }
+
+    .table-list li {
+      padding: 5px 8px;
+      margin: 2px 0;
+      border-radius: 4px;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .table-list li.active {
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    /* Правая рабочая область */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+    }
+
+    /* Верхняя строка сервера */
+    .server-bar {
+      background-color: #e5e7eb;
+      border-bottom: 1px solid #d1d5db;
+      padding: 7px 16px;
+      font-size: 12px;
+      color: #374151;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .server-bar strong {
+      color: #111827;
+    }
+
+    /* Вкладки phpMyAdmin */
+    .tabs {
+      background-color: #f3f4f6;
+      border-bottom: 1px solid #d1d5db;
+      padding: 8px 16px 0 16px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab {
+      padding: 7px 14px;
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+      border-bottom: none;
+      border-radius: 5px 5px 0 0;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      background-color: #ffffff;
+      color: #111827;
+      font-weight: 700;
+      position: relative;
+      top: 1px;
+    }
+
+    /* Контент */
+    .content {
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 12.5px;
+    }
+
+    th {
+      background: linear-gradient(to bottom, #f9fafb, #e5e7eb);
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    td {
+      border: 1px solid #e5e7eb;
+      padding: 7px 10px;
+      color: #111827;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f9fafb;
+    }
+
+    .key-pk {
+      color: #d97706;
+      font-weight: 700;
+    }
+
+    .key-fk {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .type-code {
+      font-family: Consolas, Monaco, monospace;
+      color: #047857;
+    }
+
+    .sql-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="pma-logo"><span>php</span><span>MyAdmin</span></div>
+    <ul class="db-tree">
+      <li class="db-name">🗄️ vts_auto_tracker</li>
+      <ul class="table-list">
+        <li>📄 cars</li>
+        <li class="active">📄 repair_requests</li>
+        <li>📄 services</li>
+        <li>📄 status_history</li>
+        <li>📄 users</li>
+      </ul>
+    </ul>
+  </aside>
+
+  <div class="main-area">
+    <div class="server-bar">
+      <div>Сервер: <strong>127.0.0.1 (MariaDB 10.11)</strong> &raquo; База данных: <strong>vts_auto_tracker</strong> &raquo; Таблица: <strong>repair_requests</strong></div>
+      <div>Кодировка: <strong>utf8mb4_unicode_ci</strong></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab">Обзор</div>
+      <div class="tab active">Структура</div>
+      <div class="tab">SQL</div>
+      <div class="tab">Поиск</div>
+      <div class="tab">Вставить</div>
+      <div class="tab">Экспорт</div>
+      <div class="tab">Дизайнер</div>
+    </div>
+
+    <div class="content">
+      <div class="section-title">Структура таблицы `repair_requests` (СУБД MariaDB / InnoDB)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Имя</th>
+            <th>Тип</th>
+            <th>Сравнение</th>
+            <th>Атрибуты</th>
+            <th>Null</th>
+            <th>По умолчанию</th>
+            <th>Дополнительно</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>id</strong> <span class="key-pk">🔑 PK</span></td>
+            <td class="type-code">int(11)</td>
+            <td>—</td>
+            <td>UNSIGNED</td>
+            <td>Нет</td>
+            <td>Нет</td>
+            <td>AUTO_INCREMENT</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>user_id <span class="key-fk">🔗 FK</span></td>
+            <td class="type-code">int(11)</td>
+            <td>—</td>
+            <td>UNSIGNED</td>
+            <td>Нет</td>
+            <td>Нет</td>
+            <td>FOREIGN KEY (users.id)</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>car_id <span class="key-fk">🔗 FK</span></td>
+            <td class="type-code">int(11)</td>
+            <td>—</td>
+            <td>UNSIGNED</td>
+            <td>Нет</td>
+            <td>Нет</td>
+            <td>FOREIGN KEY (cars.id)</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>service_id <span class="key-fk">🔗 FK</span></td>
+            <td class="type-code">int(11)</td>
+            <td>—</td>
+            <td>UNSIGNED</td>
+            <td>Нет</td>
+            <td>Нет</td>
+            <td>FOREIGN KEY (services.id)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>preferred_date</td>
+            <td class="type-code">datetime</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Нет</td>
+            <td>Нет</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>payment_method</td>
+            <td class="type-code">enum('cash','card','online')</td>
+            <td>utf8mb4_unicode_ci</td>
+            <td>—</td>
+            <td>Нет</td>
+            <td>'cash'</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>problem_comment</td>
+            <td class="type-code">text</td>
+            <td>utf8mb4_unicode_ci</td>
+            <td>—</td>
+            <td>Да</td>
+            <td>NULL</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>status</td>
+            <td class="type-code">enum('new','in_progress','ready','cancelled')</td>
+            <td>utf8mb4_unicode_ci</td>
+            <td>—</td>
+            <td>Нет</td>
+            <td>'new'</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>total_price</td>
+            <td class="type-code">decimal(10,2)</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Нет</td>
+            <td>0.00</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>created_at</td>
+            <td class="type-code">datetime</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Нет</td>
+            <td>CURRENT_TIMESTAMP</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>updated_at</td>
+            <td class="type-code">datetime</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Да</td>
+            <td>NULL</td>
+            <td>ON UPDATE CURRENT_TIMESTAMP</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">Выполненный SQL-запрос выборки данных</div>
+      <div class="sql-box">
+        SELECT r.id, u.full_name, c.brand, c.model, s.title, r.preferred_date, r.status<br>
+        FROM repair_requests r<br>
+        JOIN users u ON r.user_id = u.id<br>
+        JOIN cars c ON r.car_id = c.id<br>
+        JOIN services s ON r.service_id = s.id;<br>
+        -- Отображение строк 0 - 2 (3 всего, Запрос занял 0.0014 сек.)
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+

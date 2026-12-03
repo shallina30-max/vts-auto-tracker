@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель администратора — Автосервис ВСТ-Авто</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Верхняя панель навигации */
+    header {
+      background-color: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffffff;
+    }
+
+    /* Основной контейнер */
+    main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .welcome-text {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      background-color: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 13px 16px;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: #60a5fa;
+    }
+
+    .btn-submit {
+      margin-top: 6px;
+      background-color: #60a5fa;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* Таблица всех заявок */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th {
+      text-align: left;
+      color: #cbd5e1;
+      font-weight: 600;
+      padding: 14px 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    td {
+      padding: 15px 10px;
+      border-bottom: 1px solid #1e293b;
+      color: #f8fafc;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-new {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .badge-progress {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-ready {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .status-select {
+      padding: 7px 12px;
+      font-size: 14px;
+      width: auto;
+      background-color: #0b1120;
+      border: 1px solid #334155;
+      color: #ffffff;
+      border-radius: 6px;
+    }
+
+    footer {
+      border-top: 1px solid #1e293b;
+      padding: 18px 40px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">🔧 Автосервис ВСТ-Авто</a>
+    <nav>
+      <a href="#">Главная</a>
+      <a href="#" class="active">Панель администратора</a>
+      <a href="#">Выход</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Блок приветствия -->
+    <div class="card">
+      <h1>Личный кабинет</h1>
+      <div class="welcome-text">Здравствуйте, Администратор Автосервиса ВСТ-Авто!</div>
+    </div>
+
+    <!-- Форма регистрации заявки по звонку -->
+    <div class="card">
+      <h2>Зарегистрировать заявку по звонку</h2>
+      <form>
+        <div class="form-group">
+          <label for="car_client">Автомобиль и клиент</label>
+          <select id="car_client">
+            <option>Toyota Camry (А123ВС22) — Смирнов А.В.</option>
+            <option>Kia Rio (Е456КХ22) — Ковалева Е.С.</option>
+            <option>Hyundai Solaris (М789ОР22) — Волков Д.П.</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Вариант услуги</label>
+          <select id="service">
+            <option>Замена тормозных колодок — 2 500 ₽</option>
+            <option>Компьютерная диагностика — 1 500 ₽</option>
+            <option>Замена масла и фильтров — 2 000 ₽</option>
+            <option>Ремонт ходовой части — 4 500 ₽</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="payment">Способ оплаты</label>
+          <select id="payment">
+            <option>Карта</option>
+            <option>Наличные</option>
+            <option>Онлайн</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Отправить</button>
+      </form>
+    </div>
+
+    <!-- Таблица всех заявок -->
+    <div class="card">
+      <h2>Все заявки на ремонт (управление статусами)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Автомобиль</th>
+            <th>Услуга</th>
+            <th>Дата</th>
+            <th>Оплата</th>
+            <th>Статус</th>
+            <th>Изменить</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>4</td>
+            <td>Toyota Camry (А123ВС22)</td>
+            <td>Компьютерная диагностика</td>
+            <td>2026-11-25 10:00:00</td>
+            <td>online</td>
+            <td><span class="badge badge-new">new</span></td>
+            <td>
+              <select class="status-select">
+                <option selected>new</option>
+                <option>in_progress</option>
+                <option>ready</option>
+                <option>cancelled</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Kia Rio (Е456КХ22)</td>
+            <td>Замена масла и фильтров</td>
+            <td>2026-11-22 14:00:00</td>
+            <td>card</td>
+            <td><span class="badge badge-progress">in_progress</span></td>
+            <td>
+              <select class="status-select">
+                <option>new</option>
+                <option selected>in_progress</option>
+                <option>ready</option>
+                <option>cancelled</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Hyundai Solaris (М789ОР22)</td>
+            <td>Ремонт ходовой части</td>
+            <td>2026-11-20 11:30:00</td>
+            <td>cash</td>
+            <td><span class="badge badge-ready">ready</span></td>
+            <td>
+              <select class="status-select">
+                <option>new</option>
+                <option>in_progress</option>
+                <option selected>ready</option>
+                <option>cancelled</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Автосервис ВСТ-Авто — Система регистрации заявок на авторемонт
+  </footer>
+
+</body>
+</html>
+
